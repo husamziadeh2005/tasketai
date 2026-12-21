@@ -4,6 +4,8 @@ A personal productivity app: tasks, calendar time blocking, projects, goals, hab
 
 Built with Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui and Supabase (Auth, Postgres with Row Level Security, pg_cron).
 
+Live: https://tasketai.vercel.app
+
 ## Features
 
 | Area | What it does |
@@ -124,8 +126,11 @@ delete from auth.users where email like 'tasketai-rls-%@example.com';
 
 1. Import the GitHub repository in Vercel (framework preset: Next.js).
 2. Add the three environment variables above for Production and Preview. Set `NEXT_PUBLIC_SITE_URL` to the production URL.
-3. Deploy. Every push to `main` deploys to production.
-4. Add `https://<production-domain>/auth/confirm` to Supabase Redirect URLs.
+3. In Project Settings, Functions, set the region to the one closest to your Supabase project (the live app uses `fra1` for a Frankfurt database).
+4. Deploy. Once the repository is connected in Project Settings, Git, every push to `main` deploys to production.
+5. Add `https://<production-domain>/auth/confirm` to Supabase Redirect URLs.
+
+The live project (`tasketai` on Vercel) is not connected to the repository yet, because the Vercel GitHub App was not given access to it. Until it is, pushes do not deploy. To connect it: on GitHub, go to Settings, Applications, Vercel, Configure, and add `tasketai` to the repositories. Then in Vercel go to the project, Settings, Git, and connect `husamziadeh2005/tasketai`. In the meantime, deploy from your machine with the Vercel CLI: run `npx vercel link` once (pick the `tasketai` project), then `npx vercel --prod`. The dashboard's Redeploy button rebuilds the same commit, so it does not pick up new pushes.
 
 ## Project structure
 
